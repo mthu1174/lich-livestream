@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="author" content="Mai Thu · thu.mai.dinh@dksh.com">
+<title>Lịch Livestream</title>
+</head>
+<body style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#6b6b6b;text-align:center;padding:48px 16px">
+Đang tải…
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxWm92y4PHpteU-bXWKvSt7rVwHJr2qpWQTDqzhg4WeSpBZ-sqheK7p24Zaw8qBIolfmQ/exec';
+var s = new URLSearchParams(location.search).get('s');
+var url = API + (s ? '?ui=streamer&s=' + encodeURIComponent(s) : '?ui=app');
+fetch(url).then(function (r) { return r.text(); }).then(function (h) {
+  var inj = '<script>window.API_URL=' + JSON.stringify(API) + ';window.APP_BASE=' + JSON.stringify(location.origin + location.pathname) + ';<\/script>';
+  h = h.replace('<head>', '<head>' + inj);
+  document.open(); document.write(h); document.close();
+}).catch(function () { document.body.textContent = 'Không tải được, thử tải lại trang nha.'; });
+</script>
+</body>
+</html>
